@@ -167,7 +167,8 @@ const UselessMark: React.FC = () => {
       }
       const d = window.devicePixelRatio || 1
       const t = ts / 1000
-      st.alpha += (st.target - st.alpha) * (st.target ? (st.reduce ? 1 : 0.012) : 0.03)
+      // slow to settle, quick to lift
+      st.alpha += (st.target - st.alpha) * (st.target ? (st.reduce ? 1 : 0.012) : 0.09)
       ctx.setTransform(d, 0, 0, d, 0, 0)
       ctx.clearRect(0, 0, c.width / d, c.height / d)
       if (st.alpha > 0.002) {
@@ -215,7 +216,7 @@ const UselessMark: React.FC = () => {
         }
         ctx.globalCompositeOperation = `source-over`
       }
-      if (st.target === 0 && st.alpha < 0.002) {
+      if (st.target === 0 && st.alpha < 0.01) {
         st.alpha = 0
         ctx.clearRect(0, 0, c.width / d, c.height / d)
         st.raf = 0
