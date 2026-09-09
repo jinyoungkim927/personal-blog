@@ -35,7 +35,7 @@ const ModeToggle: React.FC = () => {
     if (!reduce) {
       root.classList.add(`dusk`)
       window.clearTimeout(dusk.current)
-      dusk.current = window.setTimeout(() => root.classList.remove(`dusk`), 2200)
+      dusk.current = window.setTimeout(() => root.classList.remove(`dusk`), 2800)
     }
     window.setTimeout(
       () => {

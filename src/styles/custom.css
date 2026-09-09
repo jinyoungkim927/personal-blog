@@ -26,20 +26,28 @@ html.night {
   color-scheme: dark;
 }
 
-/* while the sun is setting (or rising) the colors drift rather than snap;
-   the toggle puts this class on <html> for the length of the change.
-   Background and text share one timing so contrast never dips apart —
-   long and gentle, so nightfall reads as dusk, not a light switch */
-html.dusk,
-html.dusk body,
-html.dusk * {
-  transition: background-color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    border-color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    fill 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    stroke 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    opacity 1.8s cubic-bezier(0.4, 0, 0.3, 1),
-    filter 1.8s cubic-bezier(0.4, 0, 0.3, 1);
+/* the tokens are typed so the light itself can move: while the sun sets
+   (or rises) the toggle puts `dusk` on <html> and the token values drift
+   from one palette to the other. Everything that reads them — text,
+   underlines, rules, dimmed plates — follows in lockstep, frame by frame,
+   and no element's own transitions (the wheel's turn, hover fades) are
+   disturbed. Browsers without @property simply switch at once. */
+@property --paper { syntax: '<color>'; inherits: true; initial-value: #fbf9f4; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #1c1b18; }
+@property --sec { syntax: '<color>'; inherits: true; initial-value: #7a756b; }
+@property --rule { syntax: '<color>'; inherits: true; initial-value: #e6e1d6; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #f1ede4; }
+@property --under { syntax: '<color>'; inherits: true; initial-value: #c9c2b4; }
+@property --plate-dim { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+html.dusk {
+  transition: --paper 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --ink 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --sec 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --rule 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --muted 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --under 2.4s cubic-bezier(0.65, 0, 0.35, 1),
+    --plate-dim 2.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 html {
