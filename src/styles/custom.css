@@ -26,6 +26,22 @@ html.night {
   color-scheme: dark;
 }
 
+/* while the sun is setting (or rising) the colors drift rather than snap;
+   the toggle puts this class on <html> for the length of the change.
+   Background and text share one timing so contrast never dips apart —
+   long and gentle, so nightfall reads as dusk, not a light switch */
+html.dusk,
+html.dusk body,
+html.dusk * {
+  transition: background-color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    border-color 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    fill 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    stroke 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    opacity 1.8s cubic-bezier(0.4, 0, 0.3, 1),
+    filter 1.8s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
 html {
   background: var(--paper);
   color-scheme: light;

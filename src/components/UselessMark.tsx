@@ -105,12 +105,16 @@ const UselessMark: React.FC = () => {
       if (r.bottom < -40 || r.top > window.innerHeight + 40) return
       push(Math.max(-6, Math.min(6, -dy * 0.05)))
     }
+    // when day turns to night (or back), a change of air moves the tree
+    const onFlip = () => push(Math.random() > 0.5 ? 9 : -9)
     breeze.current.lastY = window.scrollY
     window.addEventListener(`mousemove`, onMove, { passive: true })
     window.addEventListener(`scroll`, onScroll, { passive: true })
+    window.addEventListener(`mode-flip`, onFlip)
     return () => {
       window.removeEventListener(`mousemove`, onMove)
       window.removeEventListener(`scroll`, onScroll)
+      window.removeEventListener(`mode-flip`, onFlip)
       cancelAnimationFrame(breeze.current.raf)
     }
   }, [])
@@ -226,6 +230,18 @@ const UselessMark: React.FC = () => {
     }
     st.raf = requestAnimationFrame(loop)
   }, [])
+
+  // if the shade is out when the sun sets, it becomes moonlight in place
+  React.useEffect(() => {
+    const onFlip = (e: Event) => {
+      const night = (e as CustomEvent).detail?.night === true
+      shade.current.night = night
+      if (canvasRef.current) canvasRef.current.style.mixBlendMode = night ? `screen` : `multiply`
+      if (shade.current.target > 0) run()
+    }
+    window.addEventListener(`mode-flip`, onFlip)
+    return () => window.removeEventListener(`mode-flip`, onFlip)
+  }, [run])
 
   React.useEffect(() => {
     resize()
