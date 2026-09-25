@@ -7,6 +7,7 @@ import Seo from "@lekoarts/gatsby-theme-minimal-blog/src/components/seo"
 import SubscribeButton from "../../../components/SubscribeButton"
 import WritingList, { WritingItem } from "../../../components/WritingList"
 import AnimatedUseless from "../../../components/AnimatedUseless"
+import Disclosure from "../../../components/Disclosure"
 
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h2
@@ -27,7 +28,7 @@ const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const projects: WritingItem[] = [
   {
     href: `https://arxiv.org/abs/2607.28918`,
-    title: `A cosmology paper applying sequential hypothesis testing techniques to measure how fast our universe is accelerating`,
+    title: `A cosmology paper using sequential hypothesis tests to measure how fast our universe is accelerating`,
     date: `2026-07`,
   },
   {
@@ -70,31 +71,32 @@ const Homepage = () => {
             display: `block`,
           }}
         />
-        <p sx={{ mt: `32px`, mb: 0 }}>Hi! I'm Jin Kim, a quantitative researcher at Two Sigma.</p>
-        <p sx={{ mt: `18px`, mb: 0 }}>Previously, I:</p>
-        <ul sx={{ mt: `10px`, mb: 0 }}>
-          <li>
-            studied maths at Stanford, advised by Professor{` `}
-            <a href="https://candes.su.domains/">Emmanuel Candès</a>
-          </li>
-          <li>
-            was personally hired by Eric Schmidt to do ML research at{` `}
-            <a href="https://www.forbes.com/sites/sarahemerson/2024/01/23/eric-schmidts-secret-white-stork-project-aims-to-build-ai-combat-drones/">
-              his stealth drone startup
-            </a>
-          </li>
-          <li>
-            researched AI at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a>
-            {` `}and <a href="https://stanfordmlgroup.github.io">Stanford ML group</a> under Andrew Ng
-          </li>
-          <li>interned on D.E. Shaw's energy trading desk</li>
-          <li>
-            wrote{` `}
-            <a href="https://creative.gov.au/news-events/news/announcing-shortlists-2025-prime-ministers-literary-awards">
-              a nationally award winning book on anti-racism
-            </a>
-          </li>
-        </ul>
+        <Disclosure id="about" summary="Hi! I'm Jin." sx={{ mt: `32px` }}>
+          <p>I'm a quantitative researcher at Two Sigma. Previously, I:</p>
+          <ul>
+            <li>
+              studied maths at Stanford, advised by Professor{` `}
+              <a href="https://candes.su.domains/">Emmanuel Candès</a>
+            </li>
+            <li>
+              was personally hired by Eric Schmidt to do ML research at{` `}
+              <a href="https://www.forbes.com/sites/sarahemerson/2024/01/23/eric-schmidts-secret-white-stork-project-aims-to-build-ai-combat-drones/">
+                his stealth drone startup
+              </a>
+            </li>
+            <li>
+              researched AI at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a>
+              {` `}and <a href="https://stanfordmlgroup.github.io">Stanford ML group</a> under Andrew Ng
+            </li>
+            <li>interned on D.E. Shaw's energy trading desk</li>
+            <li>
+              wrote{` `}
+              <a href="https://creative.gov.au/news-events/news/announcing-shortlists-2025-prime-ministers-literary-awards">
+                a nationally award winning book on anti-racism
+              </a>
+            </li>
+          </ul>
+        </Disclosure>
         <p sx={{ mt: `18px`, mb: 0 }}>
           I believe we are{` `}
           <a href="https://ctext.org/zhuangzi/man-in-the-world-associated-with/ens#n2746">
