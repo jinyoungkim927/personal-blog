@@ -78,12 +78,7 @@ const Homepage = () => {
               studied maths at Stanford, advised by Professor{` `}
               <a href="https://candes.su.domains/">Emmanuel Candès</a>
             </li>
-            <li>
-              was personally hired by Eric Schmidt to do ML research at{` `}
-              <a href="https://www.forbes.com/sites/sarahemerson/2024/01/23/eric-schmidts-secret-white-stork-project-aims-to-build-ai-combat-drones/">
-                his stealth drone startup
-              </a>
-            </li>
+            <li>was personally hired to do ML research at Eric Schmidt's stealth startup</li>
             <li>
               researched AI at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a>
               {` `}and <a href="https://stanfordmlgroup.github.io">Stanford ML group</a> under Andrew Ng
