@@ -7,6 +7,10 @@ import "katex/dist/katex.min.css"
 // otherwise the system setting
 const modeScript = `(function(){try{var m=localStorage.getItem("mode");if(!m){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}if(m==="night"){document.documentElement.classList.add("night")}}catch(e){}})();`
 
+// where the sun is for this visitor, from their own clock: it rises in the
+// east (left), stands high at noon, sets in the west (right) and warms as it goes
+const sunScript = `(function(){try{var d=new Date(),h=d.getHours()+d.getMinutes()/60,p=Math.min(1,Math.max(0,(h-6)/14)),r=document.documentElement.style;r.setProperty("--sun-x",(8+84*p).toFixed(1)+"%");r.setProperty("--sun-y",(-6-14*Math.sin(Math.PI*p)).toFixed(1)+"%");r.setProperty("--sun-warm",(Math.abs(p-0.45)*1.6).toFixed(2));r.setProperty("--louver",(135+90*p).toFixed(0)+"deg")}catch(e){}})();`
+
 export const onRenderBody = ({ setHeadComponents, setPreBodyComponents }) => {
   if (typeof global !== "undefined") {
     global.document = global.document || {
@@ -17,6 +21,7 @@ export const onRenderBody = ({ setHeadComponents, setPreBodyComponents }) => {
 
   setPreBodyComponents([
     <script key="mode" dangerouslySetInnerHTML={{ __html: modeScript }} />,
+    <script key="sun" dangerouslySetInnerHTML={{ __html: sunScript }} />,
   ])
 
   setHeadComponents([

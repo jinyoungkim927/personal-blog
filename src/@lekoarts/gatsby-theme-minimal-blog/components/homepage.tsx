@@ -12,11 +12,11 @@ import Disclosure from "../../../components/Disclosure"
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h2
     sx={{
-      fontSize: `13px`,
-      fontWeight: 400,
-      letterSpacing: `0.14em`,
+      fontSize: `12px`,
+      fontWeight: 600,
+      letterSpacing: `0.12em`,
       textTransform: `uppercase`,
-      color: `secondary`,
+      color: `text`,
       m: 0,
       mb: `10px`,
     }}

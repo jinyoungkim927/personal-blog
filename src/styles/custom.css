@@ -3,25 +3,32 @@
    At night the paper is ink; everything reads from these tokens.
    =========================================== */
 
+/* white, natural, clean: Meier white for the ground, true ink, and nothing
+   tinted - the only warmth on the page is the daylight */
 :root {
-  --paper: #fbf9f4;
-  --ink: #1c1b18;
-  --sec: #7a756b;
-  --rule: #e6e1d6;
-  --muted: #f1ede4;
-  --under: #c9c2b4;
+  --paper: #ffffff;
+  --ink: #0e0e0d;
+  --sec: #6e6c67;
+  --rule: #e8e7e4;
+  --muted: #f4f4f2;
+  --under: #b9b6ae;
   --plate-dim: 1;
+  /* where the sun is, set before paint from the visitor's clock */
+  --sun-x: 20%;
+  --sun-y: -10%;
+  --sun-warm: 0.5;
+  --louver: 112deg;
 }
 
 /* the mode is one class on <html>, set before paint from the visitor's saved
    choice or, failing that, the system; the switch in the header flips it */
 html.night {
-  --paper: #151410;
-  --ink: #e6e0d3;
-  --sec: #9a9385;
-  --rule: #2d2a24;
-  --muted: #211f1a;
-  --under: #4d4840;
+  --paper: #0c0c0b;
+  --ink: #f4f3ef;
+  --sec: #9a9893;
+  --rule: #262624;
+  --muted: #1a1a19;
+  --under: #56544f;
   --plate-dim: 0.8;
   color-scheme: dark;
 }
@@ -32,12 +39,12 @@ html.night {
    underlines, rules, dimmed plates — follows in lockstep, frame by frame,
    and no element's own transitions (the wheel's turn, hover fades) are
    disturbed. Browsers without @property simply switch at once. */
-@property --paper { syntax: '<color>'; inherits: true; initial-value: #fbf9f4; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #1c1b18; }
-@property --sec { syntax: '<color>'; inherits: true; initial-value: #7a756b; }
-@property --rule { syntax: '<color>'; inherits: true; initial-value: #e6e1d6; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #f1ede4; }
-@property --under { syntax: '<color>'; inherits: true; initial-value: #c9c2b4; }
+@property --paper { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0e0e0d; }
+@property --sec { syntax: '<color>'; inherits: true; initial-value: #6e6c67; }
+@property --rule { syntax: '<color>'; inherits: true; initial-value: #e8e7e4; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #f4f4f2; }
+@property --under { syntax: '<color>'; inherits: true; initial-value: #b9b6ae; }
 @property --plate-dim { syntax: '<number>'; inherits: true; initial-value: 1; }
 
 html.dusk {
@@ -71,6 +78,39 @@ body {
   body {
     font-size: 17px;
   }
+}
+
+/* ===========================================
+   DAYLIGHT - the Getty's natural light. A wide, soft wash of sun enters from
+   where the sun is for the visitor right now (east in the morning, high at
+   noon, west and warmer in the afternoon), crossed by the faint shadow of
+   louvers. It is fixed for the visit and never moves. At night there is none.
+   =========================================== */
+
+html:not(.night) body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at var(--sun-x) var(--sun-y),
+      rgba(255, calc(250 - 10 * var(--sun-warm)), calc(238 - 30 * var(--sun-warm)), 0.55),
+      rgba(255, 250, 238, 0) 70%),
+    repeating-linear-gradient(var(--louver),
+      rgba(120, 104, 80, 0) 0 34px,
+      rgba(90, 84, 72, 0.03) 44px 52px,
+      rgba(120, 104, 80, 0) 62px 64px);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at var(--sun-x) var(--sun-y), #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 65% at var(--sun-x) var(--sun-y), #000, transparent 75%);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
