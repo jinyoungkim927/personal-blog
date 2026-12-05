@@ -72,31 +72,26 @@ const Homepage = () => {
           }}
         />
         <Disclosure id="about" summary="Hi! I'm Jin." sx={{ mt: `32px` }}>
-          <p>I'm a quantitative researcher at Two Sigma. Previously, I:</p>
+          <p>I'm a quantitative researcher at Two Sigma. Previously:</p>
           <ul>
+            <li>Stanford math</li>
+            <li>Employee #14 at Eric Schmidt's stealth startup</li>
             <li>
-              studied maths at Stanford, advised by Professor{` `}
-              <a href="https://candes.su.domains/">Emmanuel Candès</a>
+              AI research at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a> and{` `}
+              <a href="https://stanfordmlgroup.github.io/">Stanford ML/Ng group</a>
             </li>
-            <li>was personally hired to do ML research at Eric Schmidt's stealth startup</li>
+            <li>D.E. Shaw energy trading desk</li>
             <li>
-              researched AI at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a>
-              {` `}and <a href="https://stanfordmlgroup.github.io">Stanford ML group</a> under Andrew Ng
-            </li>
-            <li>interned on D.E. Shaw's energy trading desk</li>
-            <li>
-              wrote{` `}
-              <a href="https://creative.gov.au/news-events/news/announcing-shortlists-2025-prime-ministers-literary-awards">
-                a nationally award winning book on anti-racism
+              <a href="https://publishing.hardiegrant.com/en-us/books/the-anti-racism-kit-by-jinyoung-kim/9781761211171">
+                Anti-Racism Kit
               </a>
             </li>
           </ul>
         </Disclosure>
         <p sx={{ mt: `18px`, mb: 0 }}>
-          I believe we are{` `}
+          I believe{` `}
           <a href="https://ctext.org/zhuangzi/man-in-the-world-associated-with/ens#n2746">
-            amidst a time when what is useless is becoming useful and what is useful is becoming
-            useless
+            what is useless is becoming useful and what is useful is becoming useless
           </a>
           .{` `}
           <em>
