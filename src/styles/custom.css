@@ -1,5 +1,5 @@
 /* ===========================================
-   LETTER - warm paper, EB Garamond, one column.
+   LETTER - warm paper, Source Serif, one column.
    At night the paper is ink; everything reads from these tokens.
    =========================================== */
 
@@ -60,8 +60,8 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
-  font-size: 21px;
+  font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -69,7 +69,7 @@ body {
 
 @media (max-width: 640px) {
   body {
-    font-size: 19px;
+    font-size: 17px;
   }
 }
 
@@ -250,7 +250,7 @@ article h3 {
 }
 
 article h4 {
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 600;
   margin: 28px 0 8px;
 }
@@ -325,7 +325,7 @@ article pre code {
     font-size: 25px;
   }
   article h3 {
-    font-size: 21px;
+    font-size: 19px;
   }
 }
 

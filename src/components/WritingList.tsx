@@ -28,7 +28,7 @@ const Row: React.FC<{ item: WritingItem }> = ({ item }) => {
     <React.Fragment>
       <span
         sx={{
-          fontSize: [`19px`, `21px`],
+          fontSize: [`17px`, `19px`],
           textDecoration: `underline`,
           textDecorationColor: `transparent`,
           textDecorationThickness: `1px`,

@@ -28,12 +28,12 @@ const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const projects: WritingItem[] = [
   {
     href: `https://arxiv.org/abs/2607.28918`,
-    title: `A cosmology paper using sequential hypothesis tests to measure how fast our universe is accelerating`,
+    title: `Cosmology paper`,
     date: `2026-07`,
   },
   {
     href: `mailto:jinyoungkim927@gmail.com?subject=Paper%20reading%20group`,
-    title: `NY paper reading group. Come read with some of my talented, vibrant friends.`,
+    title: `NY paper reading group. Join us.`,
     date: `since 2026-02`,
   },
 ]
@@ -72,31 +72,27 @@ const Homepage = () => {
           }}
         />
         <Disclosure id="about" summary="Hi! I'm Jin." sx={{ mt: `32px` }}>
-          <p>I'm a quantitative researcher at Two Sigma. Previously, I:</p>
+          <p>Quant researcher at Two Sigma. Before that:</p>
           <ul>
             <li>
-              studied maths at Stanford, advised by Professor{` `}
-              <a href="https://candes.su.domains/">Emmanuel Candès</a>
+              maths at Stanford, advised by <a href="https://candes.su.domains/">Emmanuel Candès</a>
             </li>
-            <li>was personally hired to do ML research at Eric Schmidt's stealth startup</li>
+            <li>ML research at Eric Schmidt's stealth startup</li>
             <li>
-              researched AI at the <a href="https://cs.stanford.edu/~ermon/website/">Ermon group</a>
-              {` `}and <a href="https://stanfordmlgroup.github.io">Stanford ML group</a> under Andrew Ng
+              AI research in the <a href="https://cs.stanford.edu/~ermon/website/">Ermon</a> and{` `}
+              <a href="https://stanfordmlgroup.github.io">Ng</a> groups
             </li>
-            <li>interned on D.E. Shaw's energy trading desk</li>
+            <li>energy trading at D.E. Shaw</li>
             <li>
-              wrote{` `}
               <a href="https://creative.gov.au/news-events/news/announcing-shortlists-2025-prime-ministers-literary-awards">
-                a nationally award winning book on anti-racism
+                an award-winning book on anti-racism
               </a>
             </li>
           </ul>
         </Disclosure>
         <p sx={{ mt: `18px`, mb: 0 }}>
-          I believe we are{` `}
           <a href="https://ctext.org/zhuangzi/man-in-the-world-associated-with/ens#n2746">
-            amidst a time when what is useless is becoming useful and what is useful is becoming
-            useless
+            The useless is becoming useful, and the useful useless
           </a>
           .{` `}
           <em>
@@ -116,7 +112,7 @@ const Homepage = () => {
       </section>
 
       <section id="subscribe" sx={{ mt: `56px` }}>
-        <SubscribeButton label="Get new essays by email" />
+        <SubscribeButton label="Subscribe" />
       </section>
     </Layout>
   )

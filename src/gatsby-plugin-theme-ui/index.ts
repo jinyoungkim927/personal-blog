@@ -3,7 +3,7 @@
 // just point at them, so the mode switch is a single class on <html>.
 import { lightThemeVars } from "@lekoarts/gatsby-theme-minimal-blog/src/utils/prism-themes"
 
-const serif = `'EB Garamond', Garamond, Georgia, 'Times New Roman', serif`
+const serif = `'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif`
 
 const theme = {
   config: {

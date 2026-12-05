@@ -94,7 +94,7 @@ const SubscribeButton: React.FC<SubscribeButtonProps> = ({ label = "Subscribe" }
 
   if (isSubmitted) {
     return (
-      <p style={{ margin: 0, fontSize: "19px", lineHeight: 1.6, color: "var(--sec)" }}>
+      <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.6, color: "var(--sec)" }}>
         Hi! Please email jinyoungkim927 at gmail dot com for thoughts and suggestions, especially
         if they're useless.
       </p>
