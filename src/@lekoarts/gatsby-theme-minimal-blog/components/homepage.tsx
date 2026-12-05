@@ -33,7 +33,7 @@ const projects: WritingItem[] = [
   },
   {
     href: `mailto:jinyoungkim927@gmail.com?subject=Paper%20reading%20group`,
-    title: `NY paper reading group. Join us.`,
+    title: `NY paper reading group`,
     date: `since 2026-02`,
   },
 ]
