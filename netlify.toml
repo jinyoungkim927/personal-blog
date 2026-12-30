@@ -18,6 +18,13 @@
   status = 301
   force = true
 
+# Renamed post
+[[redirects]]
+  from = "/daily-mantra/*"
+  to = "/mantra-for-courage/"
+  status = 301
+  force = true
+
 # Retired pages
 [[redirects]]
   from = "/gallery/*"
